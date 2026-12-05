@@ -18,6 +18,7 @@ import {CaptureModal} from './components/CaptureModal';
 import {ChristmasNoteModal} from './components/ChristmasNoteModal';
 import {SoftSnowfall} from './components/SoftSnowfall';
 import {useSeamlessChristmasMusic} from './hooks/useSeamlessChristmasMusic';
+import {useTrimmedCounter} from './hooks/useTrimmedCounter';
 
 const MUSIC_SRC = '/assets/curated/christmas-tune.mp3';
 
@@ -46,6 +47,7 @@ export default function App() {
   const captureRef = useRef<HTMLDivElement>(null);
   const grainDataUrl = useMemo(() => getPaperGrainDataUrl(), []);
   const {isMuted, isPlaying, toggleMute} = useSeamlessChristmasMusic(MUSIC_SRC);
+  const trimmedCount = useTrimmedCounter();
 
   const ornamentsById = useMemo(() => {
     const map: Record<string, OrnamentDefinition> = {};
@@ -213,9 +215,17 @@ export default function App() {
           <GiftNoteStage onOpenGiftNote={() => setIsNoteOpen(true)} />
         )}
 
-        <p className="pb-2.5 sm:pb-4 px-4 text-center font-serif italic text-[13px] text-[#2A2927]/55 tracking-[0.01em] shrink-0">
-          Designed by Anushka Nazareth with love
-        </p>
+        <footer className="pb-2.5 sm:pb-4 px-4 flex flex-wrap items-center justify-center gap-x-2 gap-y-0.5 text-center text-[#2A2927]/55 shrink-0">
+          <span className="font-serif italic text-[13px] tracking-[0.01em]">
+            Designed by Anushka Nazareth with love
+          </span>
+          <span aria-hidden="true" className="text-[11px] opacity-60">
+            ·
+          </span>
+          <span className="text-[12px] font-sans tabular-nums tracking-[0.01em]">
+            {trimmedCount} {trimmedCount === 1 ? 'tree' : 'trees'} trimmed
+          </span>
+        </footer>
       </div>
 
       <PostcardCaptureStage
