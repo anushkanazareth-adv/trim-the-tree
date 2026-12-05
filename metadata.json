@@ -1,0 +1,6 @@
+{
+  "name": "Trim the Tree",
+  "description": "An interactive vintage holiday postcard where you trim a painted pine tree with keepsake ornaments and save a 2x keepsake card.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
