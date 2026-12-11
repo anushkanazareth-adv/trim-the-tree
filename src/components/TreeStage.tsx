@@ -1,7 +1,11 @@
 import React, {useRef} from 'react';
 import {motion, AnimatePresence} from 'motion/react';
 import {OrnamentDefinition, PlacedOrnament, TreeVariant} from '../types/keepsake';
-import {TREE_IMAGES} from '../data/ornaments';
+import {
+  STAR_TOPPER_IMAGE_SRC,
+  STAR_TOPPER_POSITIONS,
+  TREE_IMAGES,
+} from '../data/ornaments';
 
 interface TreeStageProps {
   treeVariant: TreeVariant;
@@ -142,14 +146,16 @@ export function TreeStage({
     }
   };
 
+  const starPos = STAR_TOPPER_POSITIONS[treeVariant];
+
   return (
-    <main className="flex-1 min-h-0 w-full flex items-center justify-center px-4 py-1.5 sm:py-2.5">
+    <main className="flex-1 min-h-0 w-full flex items-center justify-center px-4 pt-5 pb-1.5 sm:pt-6 sm:pb-2.5">
       <div
         ref={stageRef}
         onClick={handleStageClick}
         role="region"
         aria-label="Christmas tree decorating canvas"
-        className="relative h-full max-h-[560px] aspect-[675/1017] max-w-full flex items-center justify-center cursor-crosshair touch-manipulation">
+        className="relative h-full max-h-[550px] aspect-[675/1017] max-w-full flex items-center justify-center cursor-crosshair touch-manipulation">
         <AnimatePresence mode="wait">
           <motion.img
             key={treeVariant}
@@ -168,6 +174,23 @@ export function TreeStage({
             className="w-full h-full object-contain pointer-events-none select-none"
           />
         </AnimatePresence>
+
+        {/* Default gold star crowning the top of the tree */}
+        <motion.img
+          key={`star-${treeVariant}`}
+          initial={{scale: 0.85, opacity: 0}}
+          animate={{scale: 1, opacity: 1}}
+          transition={{duration: 0.2}}
+          src={STAR_TOPPER_IMAGE_SRC}
+          alt="Gold glitter star tree topper"
+          draggable={false}
+          referrerPolicy="no-referrer"
+          style={{
+            left: `${starPos.leftPct}%`,
+            top: `${starPos.topPct}%`,
+          }}
+          className="absolute -translate-x-1/2 -translate-y-1/2 w-[16%] min-w-[40px] max-w-[70px] aspect-square object-contain pointer-events-none select-none z-10"
+        />
 
         <AnimatePresence>
           {placedOrnaments.map((item) => {

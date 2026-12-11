@@ -1,6 +1,10 @@
 import React from 'react';
 import {OrnamentDefinition, PlacedOrnament, TreeVariant} from '../types/keepsake';
-import {TREE_IMAGES} from '../data/ornaments';
+import {
+  STAR_TOPPER_IMAGE_SRC,
+  STAR_TOPPER_POSITIONS,
+  TREE_IMAGES,
+} from '../data/ornaments';
 
 interface PostcardCaptureStageProps {
   captureRef: React.RefObject<HTMLDivElement | null>;
@@ -21,6 +25,8 @@ export function PostcardCaptureStage({
   placedOrnaments,
   grainDataUrl,
 }: PostcardCaptureStageProps) {
+  const starPos = STAR_TOPPER_POSITIONS[treeVariant];
+
   return (
     <div
       aria-hidden="true"
@@ -42,7 +48,7 @@ export function PostcardCaptureStage({
           flexDirection: 'column',
           alignItems: 'center',
           justifyContent: 'space-between',
-          padding: '44px 44px 34px 44px',
+          padding: '54px 44px 34px 44px',
           boxSizing: 'border-box',
           overflow: 'hidden',
         }}>
@@ -62,12 +68,12 @@ export function PostcardCaptureStage({
         <div
           style={{
             position: 'relative',
-            width: '454px',
-            height: '684px',
+            width: '446px',
+            height: '672px',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
-            marginTop: '6px',
+            marginTop: '10px',
           }}>
           <img
             src={TREE_IMAGES[treeVariant]}
@@ -79,6 +85,30 @@ export function PostcardCaptureStage({
               display: 'block',
             }}
           />
+
+          <div
+            style={{
+              position: 'absolute',
+              left: `${starPos.leftPct}%`,
+              top: `${starPos.topPct}%`,
+              width: '16%',
+              aspectRatio: '1 / 1',
+              transform: 'translate(-50%, -50%)',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+            }}>
+            <img
+              src={STAR_TOPPER_IMAGE_SRC}
+              alt=""
+              style={{
+                width: '100%',
+                height: '100%',
+                objectFit: 'contain',
+                display: 'block',
+              }}
+            />
+          </div>
 
           {placedOrnaments.map((item) => {
             const def = ornamentsById[item.ornamentId];
